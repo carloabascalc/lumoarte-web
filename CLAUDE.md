@@ -37,7 +37,7 @@ rewrites/redirects viven en `vercel.json`.
 
 - **Astro 6** (SSG) con TypeScript strict.
 - Hospedaje: **Vercel** (proyecto `lumoarte`, team `carloabascalc-2130s-projects`).
-- Node ≥ 22.12 (ver `package.json`).
+- Node 24.x, fijado en `package.json` (`engines`).
 - **Sin framework UI** (ni React ni Vue) — todo `.astro` + CSS scoped.
 - Animaciones: `motion` + `lenis` (smooth scroll).
 - Analítica: `@vercel/analytics/astro` (inyectado en `Base.astro`).
