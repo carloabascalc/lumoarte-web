@@ -1,0 +1,121 @@
+---
+import { NOTICE } from "../data/notice";
+
+// Static build: decide the default phase at build time (what no-JS visitors
+// and crawlers see), then the inline script below corrects it in the browser
+// so the notice changes and disappears on its own without a new deploy.
+const closesAt = Date.parse(NOTICE.closesAt);
+const endsAt = Date.parse(NOTICE.endsAt);
+const now = Date.now();
+const show = now < endsAt;
+const phase = now < closesAt ? "before" : "during";
+---
+
+{show && (
+  <div
+    class="site-notice"
+    id="siteNotice"
+    role="note"
+    aria-label="Aviso de vacaciones"
+    data-phase={phase}
+  >
+    <div class="site-notice-inner container">
+      <svg class="site-notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </svg>
+      <p class="site-notice-text" data-for="before">
+        <span class="site-notice-full">{NOTICE.before.full}</span>
+        <span class="site-notice-short">{NOTICE.before.short}</span>
+      </p>
+      <p class="site-notice-text" data-for="during">
+        <span class="site-notice-full">{NOTICE.during.full}</span>
+        <span class="site-notice-short">{NOTICE.during.short}</span>
+      </p>
+    </div>
+  </div>
+)}
+
+{show && (
+  <script is:inline define:vars={{ closesAt, endsAt }}>
+    (function () {
+      var el = document.getElementById("siteNotice");
+      if (!el) return;
+      var t = Date.now();
+      if (t >= endsAt) el.remove();
+      else el.dataset.phase = t < closesAt ? "before" : "during";
+    })();
+  </script>
+)}
+
+<style>
+  .site-notice {
+    height: var(--notice-h);
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    overflow: hidden;
+  }
+
+  .site-notice-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .site-notice-icon {
+    flex: none;
+  }
+
+  .site-notice-text {
+    display: none;
+  }
+
+  .site-notice[data-phase="before"] [data-for="before"],
+  .site-notice[data-phase="during"] [data-for="during"] {
+    display: block;
+  }
+
+  .site-notice-short {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .site-notice {
+      font-size: 0.78125rem;
+    }
+
+    .site-notice-icon,
+    .site-notice-full {
+      display: none;
+    }
+
+    .site-notice-short {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  /* While the notice is on the page, the fixed header grows by its height and
+     every offset that already uses --nav-h (hero padding, scroll padding,
+     sticky elements) follows along. */
+  :global(:root) {
+    --notice-h: 40px;
+  }
+
+  @media (max-width: 720px) {
+    :global(:root) {
+      --notice-h: 52px;
+    }
+  }
+
+  :global(:root:has(#siteNotice)) {
+    --nav-h: calc(var(--nav-bar-h) + var(--notice-h));
+  }
+</style>

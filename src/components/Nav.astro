@@ -4,6 +4,7 @@ import logoNav from "../assets/logos/logo-nav.png";
 import { SITE, services, getServiceUrl, isExternalService } from "../data/services";
 import type { ServiceId } from "../data/services";
 import { segments } from "../data/segments";
+import SiteNotice from "./SiteNotice.astro";
 import { products } from "../data/products";
 
 interface Props {
@@ -32,6 +33,7 @@ const navClass = isEmd ? "nav nav--solid nav--emd" : `nav nav--${variant}`;
 ---
 
 <header class={navClass} id="nav" data-variant={isEmd ? "solid" : variant}>
+  <SiteNotice />
   <div class="nav-inner container">
     <a href={homeHref} class="nav-logo" aria-label={SITE.name}>
       <Image src={logoNav} alt={SITE.name} width={80} height={48} loading="eager" />
@@ -133,7 +135,7 @@ const navClass = isEmd ? "nav nav--solid nav--emd" : `nav nav--${variant}`;
   }
 
   .nav-inner {
-    height: 100%;
+    height: var(--nav-bar-h);
     display: flex;
     align-items: center;
     justify-content: space-between;

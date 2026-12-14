@@ -430,7 +430,9 @@ if (dateModified && pageNodeIndex === -1) {
     --font-display: "Playfair Display", "Playfair Fallback", Georgia, serif;
     --font-body: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
     --max-w: 1200px;
-    --nav-h: 72px;
+    --nav-bar-h: 72px;
+    /* Grows when SiteNotice is on the page (see SiteNotice.astro). */
+    --nav-h: var(--nav-bar-h);
   }
 
   *,
