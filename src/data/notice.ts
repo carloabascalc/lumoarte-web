@@ -19,6 +19,6 @@ export const NOTICE = {
   },
   during: {
     full: "Estamos de vacaciones y volvemos el 3 de enero. Las cotizaciones que nos mandes estos días las respondemos entre el 3 y el 5 de enero.",
-    short: "Estamos de vacaciones y volvemos el 3 de enero. Respondemos cotizaciones del 3 al 5.",
+    short: "Volvemos el 3 de enero. Respondemos cotizaciones entre el 3 y el 5.",
   },
 } as const;
