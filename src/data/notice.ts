@@ -13,6 +13,9 @@
 export const NOTICE = {
   closesAt: "2026-12-19T00:00:00-05:00",
   endsAt: "2027-01-03T00:00:00-05:00",
+  /** Days closed, for the JSON-LD specialOpeningHoursSpecification (inclusive). */
+  closedFrom: "2026-12-19",
+  closedThrough: "2027-01-02",
   before: {
     full: "Cerramos por vacaciones el 18 de diciembre y volvemos el 3 de enero. Haz tu pedido esta semana para recibirlo antes del cierre.",
     short: "Cerramos el 18 de diciembre y volvemos el 3 de enero. Haz tu pedido esta semana.",

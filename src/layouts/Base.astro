@@ -6,6 +6,7 @@ import { segments } from "../data/segments";
 import { products } from "../data/products";
 import PageTransition from "../components/PageTransition.astro";
 import { lastModified } from "../lib/lastmod.mjs";
+import { NOTICE } from "../data/notice";
 
 interface Props {
   title?: string;
@@ -122,6 +123,19 @@ const businessSchema = {
     opens: SITE.hours.opens,
     closes: SITE.hours.closes,
   },
+  // Temporary closure (src/data/notice.ts). opens = closes = 00:00 means closed
+  // all day per schema.org. Dropped from any build after the closure ends.
+  ...(Date.now() < Date.parse(NOTICE.endsAt)
+    ? {
+        specialOpeningHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          opens: "00:00",
+          closes: "00:00",
+          validFrom: NOTICE.closedFrom,
+          validThrough: NOTICE.closedThrough,
+        },
+      }
+    : {}),
   // Matches the shipping FAQ: local delivery in Cancún, parcel to the rest of México.
   areaServed: [
     { "@type": "City", name: "Cancún" },
